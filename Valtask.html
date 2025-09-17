@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vehicle Reservation Request</title>
+  <style>
+    body {
+      font-family: Arial;
+    }
+    h1 {
+      color: purple;
+      text-align: center;
+    }
+    fieldset {
+      margin-bottom: 15px;
+      padding: 10px;
+    }
+    legend {
+      font-weight: bold;
+      color: purple;
+    }
+    .error {
+      color: red;
+      font-size: 0.9em;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.85em;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Vehicle Reservation Request</h1>
+
+  <form id="reservationForm" onsubmit="return validateForm()">
+    
+    
+    <fieldset>
+      <legend>General Information</legend>
+      Pickup Date: <input type="text" id="pickupDate" placeholder="dd/mm/yyyy">
+      <span class="error" id="pickupDateError"></span><br><br>
+
+      No. Days: <input type="text" id="days">
+      <span class="error" id="daysError"></span>
+    </fieldset>
+
+
+    <fieldset>
+      <legend>Preferences</legend>
+
+      Vehicle Type:
+      <input type="radio" name="vehicleType" value="Sedan"> Sedan
+      <input type="radio" name="vehicleType" value="Truck"> Truck
+      <input type="radio" name="vehicleType" value="Sports Car"> Sports Car
+      <input type="radio" name="vehicleType" value="Minivan"> Minivan
+      <span class="error" id="vehicleTypeError"></span>
+      <br><br>
+
+      Engine Type:
+      <input type="radio" name="engineType" value="EV"> EV
+      <input type="radio" name="engineType" value="Gas"> Gas
+      <input type="radio" name="engineType" value="Hybrid"> Hybrid
+      <span class="error" id="engineTypeError"></span>
+      <br><br>
+
+      Colour:
+      <select>
+        <option>Black</option>
+        <option>White</option>
+        <option>Silver</option>
+        <option>Red</option>
+        <option>Blue</option>
+      </select>
+      <br><br>
+
+      <input type="checkbox"> Convertible
+    </fieldset>
+
+
+    <fieldset>
+      <legend>Contact Information</legend>
+      Name: <input type="text" id="name">
+      <span class="error" id="nameError"></span><br><br>
+
+      Email: <input type="text" id="email">
+      <span class="error" id="emailError"></span><br><br>
+
+      Phone: <input type="text" id="phone" placeholder="10 digits only">
+      <span class="error" id="phoneError"></span>
+    </fieldset>
+
+    <input type="submit" value="Submit Request">
+
+  </form>
+
+  <div class="footer">
+    ©2025
+  </div>
+
+  <script>
+    function validateForm() {
+      let isValid = true;
+
+    
+      document.getElementById("pickupDateError").innerText = "";
+      document.getElementById("daysError").innerText = "";
+      document.getElementById("vehicleTypeError").innerText = "";
+      document.getElementById("engineTypeError").innerText = "";
+      document.getElementById("nameError").innerText = "";
+      document.getElementById("emailError").innerText = "";
+      document.getElementById("phoneError").innerText = "";
+
+
+      let pickupDate = document.getElementById("pickupDate").value;
+      if (pickupDate === "") {
+        document.getElementById("pickupDateError").innerText = "This field is required.";
+        isValid = false;
+      }
+
+    
+      let days = document.getElementById("days").value;
+      if (days === "") {
+        document.getElementById("daysError").innerText = "This field is required.";
+        isValid = false;
+      } else if (isNaN(days)) {
+        document.getElementById("daysError").innerText = "Must be numeric.";
+        isValid = false;
+      }
+
+    
+      let vehicleTypes = document.getElementsByName("vehicleType");
+      let vehicleSelected = false;
+      for (let i = 0; i < vehicleTypes.length; i++) {
+        if (vehicleTypes[i].checked) {
+          vehicleSelected = true;
+          break;
+        }
+      }
+      if (!vehicleSelected) {
+        document.getElementById("vehicleTypeError").innerText = "This field is required.";
+        isValid = false;
+      }
+
+
+      let engineTypes = document.getElementsByName("engineType");
+      let engineSelected = false;
+      for (let i = 0; i < engineTypes.length; i++) {
+        if (engineTypes[i].checked) {
+          engineSelected = true;
+          break;
+        }
+      }
+      if (!engineSelected) {
+        document.getElementById("engineTypeError").innerText = "This field is required.";
+        isValid = false;
+      }
+
+      
+      let name = document.getElementById("name").value;
+      if (name === "") {
+        document.getElementById("nameError").innerText = "This field is required.";
+        isValid = false;
+      }
+
+    
+      let email = document.getElementById("email").value;
+      if (email === "") {
+        document.getElementById("emailError").innerText = "This field is required.";
+        isValid = false;
+      } else if (!email.includes("@") || !email.includes(".")) {
+        document.getElementById("emailError").innerText = "Must be a valid email address.";
+        isValid = false;
+      }
+
+      
+      let phone = document.getElementById("phone").value;
+      let phonePattern = /^\d{10}$/; // 10 digits only
+      if (phone === "") {
+        document.getElementById("phoneError").innerText = "This field is required.";
+        isValid = false;
+      } else if (!phonePattern.test(phone)) {
+        document.getElementById("phoneError").innerText = "Must be a 10-digit number.";
+        isValid = false;
+      }
+
+      return isValid; 
+    }
+  </script>
+
+</body>
+</html>
